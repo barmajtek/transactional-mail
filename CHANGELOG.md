@@ -1,0 +1,36 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
+[Semantic Versioning](https://semver.org/).
+
+## [1.0.0] - 2026-12-14
+
+Initial open-source release under the MIT License.
+
+### Added
+
+- Deterministic, quota-aware routing across Brevo, Resend and Mailjet through a
+  `smart` Laravel mail transport.
+- Shared Redis quota reservations (atomic Lua) with daily and monthly windows,
+  safety margins, a critical-priority reserve, per-application fairness,
+  circuit breakers, HMAC recipient suppressions and redacted event streams.
+- Failover only after proven pre-acceptance failure; timeouts and malformed
+  success responses are recorded as `ambiguous` and stop delivery.
+- Stable idempotency keys, with native idempotency headers for Resend and Brevo.
+- Optional database attempt ledger that stores no recipient, subject or body.
+- Artisan commands: `doctor` (with a non-sending `--remote` Mailjet readiness
+  check), `quota`, `route`, `consume-receipts` (with stale-entry reclaim through
+  `XAUTOCLAIM`), `reconcile` and an allowlisted, confirmed `canary`.
+- Open and click tracking turned off on every Mailjet message.
+- Laravel 12 (12.52+) and 13 support on PHP 8.3 and 8.4.
+- CI on GitHub Actions with a Redis service: Composer validation, Pint,
+  Larastan level 8 and Pest, on lowest and latest dependencies.
+
+### Changed
+
+- Neutral defaults for open-source use: the Redis namespace defaults to
+  `transactional-mail` and the Message-ID domain defaults to the host of
+  `APP_URL`.
+
+[1.0.0]: https://github.com/barmajtek/transactional-mail/releases/tag/v1.0.0

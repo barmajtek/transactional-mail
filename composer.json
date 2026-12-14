@@ -1,0 +1,108 @@
+{
+    "name": "barmajtek/transactional-mail",
+    "description": "Deterministic, Redis-coordinated, quota-aware transactional mail routing and failover for Laravel (Brevo, Resend, Mailjet).",
+    "keywords": [
+        "laravel",
+        "mail",
+        "mailer",
+        "transactional",
+        "transactional-email",
+        "failover",
+        "quota",
+        "redis",
+        "idempotency",
+        "resend",
+        "brevo",
+        "mailjet"
+    ],
+    "type": "library",
+    "license": "MIT",
+    "homepage": "https://github.com/barmajtek/transactional-mail",
+    "authors": [
+        {
+            "name": "Bashar Ameen",
+            "homepage": "https://github.com/BasharAmeen"
+        },
+        {
+            "name": "BarmajTek",
+            "homepage": "https://github.com/barmajtek"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/barmajtek/transactional-mail/issues",
+        "source": "https://github.com/barmajtek/transactional-mail",
+        "security": "https://github.com/barmajtek/transactional-mail/security/advisories/new"
+    },
+    "require": {
+        "php": "^8.3",
+        "ext-json": "*",
+        "illuminate/console": "^12.52 || ^13.0",
+        "illuminate/contracts": "^12.52 || ^13.0",
+        "illuminate/database": "^12.52 || ^13.0",
+        "illuminate/http": "^12.52 || ^13.0",
+        "illuminate/mail": "^12.52 || ^13.0",
+        "illuminate/redis": "^12.52 || ^13.0",
+        "illuminate/support": "^12.52 || ^13.0",
+        "symfony/mailer": "^7.4 || ^8.0",
+        "symfony/mime": "^7.4 || ^8.0"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.16",
+        "laravel/pint": "^1.20",
+        "orchestra/testbench": "^10.6 || ^11.0",
+        "pestphp/pest": "^4.1",
+        "pestphp/pest-plugin-laravel": "^4.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "BarmajTek\\TransactionalMail\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "BarmajTek\\TransactionalMail\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "BarmajTek\\TransactionalMail\\TransactionalMailServiceProvider"
+            ]
+        }
+    },
+    "archive": {
+        "exclude": [
+            "/.github",
+            "/composer.lock",
+            "/phpstan.neon.dist",
+            "/phpunit.xml",
+            "/pint.json",
+            "/tests",
+            "/vendor",
+            "/CONTRIBUTING.md"
+        ]
+    },
+    "config": {
+        "sort-packages": true,
+        "platform": {
+            "php": "8.3.0"
+        },
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "scripts": {
+        "test": "pest",
+        "analyse": "phpstan analyse --memory-limit=1G",
+        "format": "pint",
+        "lint": "pint --test",
+        "check": [
+            "composer validate --strict",
+            "@lint",
+            "@analyse",
+            "@test"
+        ]
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
