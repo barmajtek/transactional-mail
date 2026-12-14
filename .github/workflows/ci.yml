@@ -78,7 +78,7 @@ jobs:
           --with "orchestra/testbench:${{ matrix.testbench }}"
 
       - name: Installed versions
-        run: composer show laravel/framework orchestra/testbench pestphp/pest phpstan/phpstan | grep -E '^(name|versions)'
+        run: composer show | grep -E '^(laravel/framework|orchestra/testbench|pestphp/pest|phpstan/phpstan|phpunit/phpunit|symfony/mailer) '
 
       - name: Pint
         run: composer lint
