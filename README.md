@@ -54,7 +54,7 @@ from the routing layer itself.
 
 ## Requirements
 
-- PHP 8.3 or 8.4
+- PHP 8.3, 8.4 or 8.5
 - Laravel 12.52+ or 13
 - Redis (PhpRedis or Predis) for shared quota state
 - An account with at least one of Brevo, Resend or Mailjet
