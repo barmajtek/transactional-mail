@@ -10,6 +10,7 @@ All notable changes to this project are documented here. The format follows
 
 - Weekly Dependabot updates for Composer dependencies and GitHub Actions,
   with development tools and actions grouped into one pull request each.
+- PHP 8.5 in the CI matrix and in the documented requirements.
 
 ## [1.0.0] - 2026-12-14
 

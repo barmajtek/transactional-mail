@@ -5,7 +5,7 @@ tests are all welcome.
 
 ## Local development
 
-Requirements: PHP 8.3 or 8.4 with the `json` extension, Composer 2, and
+Requirements: PHP 8.3, 8.4 or 8.5 with the `json` extension, Composer 2, and
 optionally Redis plus the `redis` and `pcntl` extensions for the concurrency
 test.
 
@@ -44,7 +44,7 @@ composer update -W --with "illuminate/support:^12.52" --with "orchestra/testbenc
 - Open an issue first for anything larger than a small fix, so the approach can
   be agreed before you write it.
 - Keep each pull request to one change, with tests for the behaviour it adds or
-  fixes. `composer check` must pass; CI runs it on PHP 8.3 and 8.4, Laravel 12
+  fixes. `composer check` must pass; CI runs it on PHP 8.3, 8.4 and 8.5, Laravel 12
   and 13, with lowest and latest dependencies.
 - Update `CHANGELOG.md` under an `Unreleased` heading, and the docs when
   behaviour or configuration changes.
