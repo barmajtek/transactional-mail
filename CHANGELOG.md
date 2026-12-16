@@ -11,6 +11,9 @@ All notable changes to this project are documented here. The format follows
 - Weekly Dependabot updates for Composer dependencies and GitHub Actions,
   with development tools and actions grouped into one pull request each.
 - PHP 8.5 in the CI matrix and in the documented requirements.
+- Pest architecture tests that guard the package rules in CI: strict types in
+  every file, no `env()` outside the published config, final provider
+  adapters, no dependency from production code on the `Testing` namespace.
 
 ## [1.0.0] - 2026-12-14
 
