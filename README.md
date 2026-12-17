@@ -217,6 +217,7 @@ and only with `--confirm=SEND`.
 
 ## Documentation
 
+- [Comparison with failover and roundrobin](docs/comparison.md): what differs and when the built-in mailers are enough
 - [Architecture](docs/architecture.md): send path, outcome model, state ownership, failure behaviour
 - [Provider setup](docs/provider-setup.md): accounts, DNS, webhooks, secrets, activation checklist
 - [Operations](docs/operations.md): monitoring, quota exhaustion, ambiguous delivery, Redis loss, rollback

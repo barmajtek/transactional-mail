@@ -14,6 +14,8 @@ All notable changes to this project are documented here. The format follows
 - Pest architecture tests that guard the package rules in CI: strict types in
   every file, no `env()` outside the published config, final provider
   adapters, no dependency from production code on the `Testing` namespace.
+- `docs/comparison.md`: how the package differs from Laravel's `failover` and
+  `roundrobin` mailers, with worked timeout and quota examples.
 
 ## [1.0.0] - 2026-12-14
 
