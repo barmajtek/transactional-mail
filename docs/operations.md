@@ -6,6 +6,7 @@
 php artisan transactional-mail:doctor
 php artisan transactional-mail:doctor --remote
 php artisan transactional-mail:quota
+php artisan transactional-mail:quota --json
 php artisan transactional-mail:route --purpose=receipt --priority=normal
 ```
 
@@ -17,6 +18,20 @@ prints credentials, provider response bodies, DNS record values, sender IDs, or
 account details. A blocked result such as `sender_not_validated`,
 `spf_not_ready`, or `dkim_not_ready` requires the account/DNS owner to remediate
 Mailjet before activation.
+
+`quota --json` prints one JSON document for scripts and monitoring agents:
+
+```json
+{"profiles":[{"id":"resend","enabled":true,"status":"ok",
+  "daily":{"used":12,"limit":100,"remaining":88,"resets_at":"2026-12-20T00:00:00+00:00"},
+  "monthly":{"used":340,"limit":3000,"remaining":2660,"resets_at":"2027-01-01T00:00:00+00:00"},
+  "circuit":{"state":"closed","failures":0,"open_until":null}}]}
+```
+
+A `limit` or `remaining` of `null` means unlimited. When a profile's ledger cannot
+be read, its entry has `"status":"unavailable"` with `null` quota and circuit
+fields, and the command exits with a non-zero code. The output contains no
+credentials or recipient data.
 
 Monitor:
 
