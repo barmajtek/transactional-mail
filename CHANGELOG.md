@@ -19,6 +19,9 @@ All notable changes to this project are documented here. The format follows
 - `docs/recipes.md`: deriving idempotency keys, queued Mailables,
   Notifications and testing with `FakeHttpClient`, backed by
   `tests/Feature/RecipesTest.php`.
+- `transactional-mail:quota --json` prints per-profile usage, limits,
+  remaining headroom, reset times and circuit state as one JSON document for
+  monitoring. The exit code is unchanged: non-zero when a profile cannot be read.
 
 ## [1.0.0] - 2026-12-14
 

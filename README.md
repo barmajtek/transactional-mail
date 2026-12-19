@@ -204,7 +204,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ```bash
 php artisan transactional-mail:doctor [--remote]
-php artisan transactional-mail:quota
+php artisan transactional-mail:quota [--json]
 php artisan transactional-mail:route --purpose=password_reset --priority=critical
 php artisan transactional-mail:consume-receipts --limit=100
 php artisan transactional-mail:reconcile --provider=resend --attempt=<attempt-id>
