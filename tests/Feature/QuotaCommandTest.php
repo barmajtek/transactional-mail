@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use BarmajTek\TransactionalMail\Contracts\QuotaLedger;
 use Illuminate\Support\Facades\Artisan;
+use Mockery\Expectation;
 
 it('prints quota and circuit state as JSON', function (): void {
     $exitCode = Artisan::call('transactional-mail:quota', ['--json' => true]);
@@ -32,7 +33,9 @@ it('keeps the table output without the JSON flag', function (): void {
 
 it('marks an unreadable profile as unavailable in JSON and exits non-zero', function (): void {
     $broken = Mockery::mock(QuotaLedger::class);
-    $broken->shouldReceive('snapshot')->andThrow(new RuntimeException('redis down'));
+    /** @var Expectation $expectation */
+    $expectation = $broken->shouldReceive('snapshot');
+    $expectation->andThrow(new RuntimeException('redis down'));
     app()->instance(QuotaLedger::class, $broken);
 
     $exitCode = Artisan::call('transactional-mail:quota', ['--json' => true]);
