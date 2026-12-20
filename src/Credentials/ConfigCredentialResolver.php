@@ -19,6 +19,7 @@ final readonly class ConfigCredentialResolver implements CredentialResolver
         'brevo' => ['api_key'],
         'resend' => ['api_key'],
         'mailjet' => ['api_key', 'secret_key'],
+        'ses' => ['access_key_id', 'secret_access_key', 'region'],
     ];
 
     public function __construct(

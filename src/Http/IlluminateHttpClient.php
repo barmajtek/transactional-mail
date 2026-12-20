@@ -17,13 +17,17 @@ final readonly class IlluminateHttpClient implements HttpClient
 
     public function send(HttpRequest $request): HttpResponse
     {
-        $response = $this->http
+        $pending = $this->http
             ->withHeaders($request->headers)
             ->acceptJson()
-            ->asJson()
             ->timeout($request->timeoutSeconds)
-            ->connectTimeout($request->connectTimeoutSeconds)
-            ->send($request->method, $request->url, ['json' => $request->json]);
+            ->connectTimeout($request->connectTimeoutSeconds);
+
+        // A signed request must reach the provider byte for byte, so a raw body
+        // bypasses the JSON encoder that would otherwise serialize the payload.
+        $response = $request->body === null
+            ? $pending->asJson()->send($request->method, $request->url, ['json' => $request->json])
+            : $pending->withBody($request->body, 'application/json')->send($request->method, $request->url);
 
         return new HttpResponse(
             status: $response->status(),

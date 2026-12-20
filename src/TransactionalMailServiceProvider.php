@@ -8,6 +8,7 @@ use BarmajTek\TransactionalMail\Adapters\AdapterRegistry;
 use BarmajTek\TransactionalMail\Adapters\BrevoAdapter;
 use BarmajTek\TransactionalMail\Adapters\MailjetAdapter;
 use BarmajTek\TransactionalMail\Adapters\ResendAdapter;
+use BarmajTek\TransactionalMail\Adapters\SesAdapter;
 use BarmajTek\TransactionalMail\Commands\CanaryCommand;
 use BarmajTek\TransactionalMail\Commands\ConsumeReceiptsCommand;
 use BarmajTek\TransactionalMail\Commands\DoctorCommand;
@@ -161,6 +162,11 @@ final class TransactionalMailServiceProvider extends ServiceProvider
                     $app->make(Clock::class),
                 ),
                 new MailjetAdapter(
+                    $app->make(HttpClient::class),
+                    $app->make(CredentialResolver::class),
+                    $app->make(Clock::class),
+                ),
+                new SesAdapter(
                     $app->make(HttpClient::class),
                     $app->make(CredentialResolver::class),
                     $app->make(Clock::class),
