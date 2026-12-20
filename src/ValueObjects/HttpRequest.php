@@ -11,6 +11,9 @@ final readonly class HttpRequest
     /**
      * @param  array<string, string>  $headers
      * @param  array<string, mixed>  $json
+     * @param  string|null  $body  Exact request body bytes. When set it is sent as is
+     *                             (JSON content) and `$json` is ignored by the transport. Needed by
+     *                             providers that sign the body, such as Amazon SES.
      */
     public function __construct(
         public string $method,
@@ -19,6 +22,7 @@ final readonly class HttpRequest
         public array $json,
         public int $timeoutSeconds = 10,
         public int $connectTimeoutSeconds = 3,
+        public ?string $body = null,
     ) {
         Assert::nonEmpty($this->method, 'method');
         Assert::nonEmpty($this->url, 'url');

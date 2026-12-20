@@ -35,6 +35,12 @@ return [
             'api_key' => env('TRANSACTIONAL_MAIL_MAILJET_API_KEY'),
             'secret_key' => env('TRANSACTIONAL_MAIL_MAILJET_SECRET_KEY'),
         ],
+        'ses' => [
+            'access_key_id' => env('TRANSACTIONAL_MAIL_SES_ACCESS_KEY_ID'),
+            'secret_access_key' => env('TRANSACTIONAL_MAIL_SES_SECRET_ACCESS_KEY'),
+            'region' => env('TRANSACTIONAL_MAIL_SES_REGION'),
+            'session_token' => env('TRANSACTIONAL_MAIL_SES_SESSION_TOKEN'),
+        ],
     ],
 
     /*
@@ -116,6 +122,34 @@ return [
                 'max_recipients' => 50,
                 'max_attachment_bytes' => 10000000,
                 'max_message_bytes' => 20000000,
+            ],
+            'circuit' => [
+                'failure_threshold' => 3,
+                'cooldown_seconds' => 300,
+            ],
+        ],
+        'ses' => [
+            'driver' => 'ses',
+            'credentials' => 'ses',
+            'enabled' => (bool) env('TRANSACTIONAL_MAIL_SES_ENABLED', false),
+            'routing_weight' => 1.0,
+            'quota' => [
+                // Production-access accounts have account-specific limits; set them
+                // from the SES console (Account dashboard). Sandbox accounts send
+                // 200 messages per 24 hours at 1 message per second.
+                'daily' => 200,
+                'monthly' => null,
+                'safety_margin_ratio' => 0.05,
+                'safety_margin_minimum' => 5,
+                'priority_reserve' => 20,
+                'allow_borrowing' => true,
+                'reset_timezone' => 'UTC',
+            ],
+            'capabilities' => [
+                'native_idempotency' => false,
+                'max_recipients' => 50,
+                'max_attachment_bytes' => 10000000,
+                'max_message_bytes' => 10000000,
             ],
             'circuit' => [
                 'failure_threshold' => 3,

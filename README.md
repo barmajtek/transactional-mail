@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md)
 [![PHP 8.3+](https://img.shields.io/badge/php-8.3%2B-777bb4.svg)](composer.json)
 
-Send Laravel transactional mail through Brevo, Resend and Mailjet with shared
+Send Laravel transactional mail through Brevo, Resend, Mailjet and Amazon SES with shared
 Redis quota reservations, and fail over to another provider only when the first
 one provably did not accept the message.
 
@@ -57,7 +57,7 @@ from the routing layer itself.
 - PHP 8.3, 8.4 or 8.5
 - Laravel 12.52+ or 13
 - Redis (PhpRedis or Predis) for shared quota state
-- An account with at least one of Brevo, Resend or Mailjet
+- An account with at least one of Brevo, Resend, Mailjet or Amazon SES
 
 ## Quickstart
 
@@ -113,6 +113,11 @@ TRANSACTIONAL_MAIL_BREVO_API_KEY=
 TRANSACTIONAL_MAIL_MAILJET_ENABLED=false
 TRANSACTIONAL_MAIL_MAILJET_API_KEY=
 TRANSACTIONAL_MAIL_MAILJET_SECRET_KEY=
+
+TRANSACTIONAL_MAIL_SES_ENABLED=false
+TRANSACTIONAL_MAIL_SES_ACCESS_KEY_ID=
+TRANSACTIONAL_MAIL_SES_SECRET_ACCESS_KEY=
+TRANSACTIONAL_MAIL_SES_REGION=
 ```
 
 Daily and monthly limits, safety margins, routing weights and the reserve kept
@@ -173,7 +178,7 @@ flowchart TD
     D --> E[Next candidate profile]
     E --> F[(Redis Lua script<br/>atomic reserve of daily, monthly<br/>and per-app capacity)]
     F -- no capacity --> E
-    F -- reserved --> G[Provider adapter<br/>Resend / Brevo / Mailjet]
+    F -- reserved --> G[Provider adapter<br/>Resend / Brevo / Mailjet / SES]
     G --> H{Normalized outcome}
     H -- accepted --> I[Commit reservation<br/>record attempt, publish redacted event]
     H -- "throttled / quota / transient /<br/>configuration (pre-acceptance)" --> J[Release reservation] --> E
@@ -193,7 +198,7 @@ only under-use a quota, never overrun it.
 | [Resend](https://resend.com) | Supported | Yes | `Idempotency-Key` header |
 | [Brevo](https://www.brevo.com) | Supported | Yes | Deterministic UUID idempotency header |
 | [Mailjet](https://www.mailjet.com) | Supported | No | Send API v3.1; timeouts are ambiguous; `doctor --remote` checks sender and SPF/DKIM |
-| Amazon SES | Planned | | [Roadmap](https://github.com/barmajtek/transactional-mail/issues) |
+| [Amazon SES](https://aws.amazon.com/ses/) | Supported | No | SES v2 raw MIME, signed with built-in AWS Signature V4 (no AWS SDK); timeouts are ambiguous |
 | Postmark | Planned | | [Roadmap](https://github.com/barmajtek/transactional-mail/issues) |
 | Mailgun | Planned | | [Roadmap](https://github.com/barmajtek/transactional-mail/issues) |
 

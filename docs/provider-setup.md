@@ -69,11 +69,44 @@ TRANSACTIONAL_MAIL_BREVO_API_KEY
 TRANSACTIONAL_MAIL_RESEND_API_KEY
 TRANSACTIONAL_MAIL_MAILJET_API_KEY
 TRANSACTIONAL_MAIL_MAILJET_SECRET_KEY
+TRANSACTIONAL_MAIL_SES_ACCESS_KEY_ID
+TRANSACTIONAL_MAIL_SES_SECRET_ACCESS_KEY
+TRANSACTIONAL_MAIL_SES_REGION
+TRANSACTIONAL_MAIL_SES_SESSION_TOKEN
 TRANSACTIONAL_MAIL_RECIPIENT_HASH_KEY
 ```
 
 The shared recipient HMAC key must be at least 32 random bytes and must differ
 from every Laravel `APP_KEY`, provider credential, and webhook secret.
+
+## Amazon SES
+
+The SES adapter calls the SES v2 `SendEmail` API with raw MIME content, so
+attachments, inline images and custom headers reach SES unchanged. Requests are
+signed with AWS Signature Version 4 inside the package; the AWS SDK is not
+required.
+
+1. Verify the sending domain or address in SES for the region you use, with
+   DKIM enabled.
+2. Create an IAM user (or role) limited to `ses:SendRawEmail` on your verified
+   identity, and issue an access key for it. Use a distinct key for each
+   application.
+3. Set `TRANSACTIONAL_MAIL_SES_ACCESS_KEY_ID`,
+   `TRANSACTIONAL_MAIL_SES_SECRET_ACCESS_KEY` and
+   `TRANSACTIONAL_MAIL_SES_REGION` (for example `eu-west-1`). Set
+   `TRANSACTIONAL_MAIL_SES_SESSION_TOKEN` only for temporary credentials.
+4. Set `TRANSACTIONAL_MAIL_SES_ENABLED=true`.
+5. Copy your real sending limits from the SES account dashboard into the
+   profile's `quota` block. New accounts start in the sandbox (200 messages per
+   24 hours, verified recipients only); ask AWS for production access before
+   relying on the profile.
+
+SES offers no idempotency token for `SendEmail`, so the profile declares
+`native_idempotency => false`: a timeout, a 5xx response or an acceptance
+without a `MessageId` is ambiguous and stops fallback, as with Mailjet.
+Throttling and sending-rate errors, daily quota errors, unverified identities
+or sandbox recipients, and invalid input are mapped to the pre-acceptance
+statuses described in `docs/architecture.md`.
 
 ## Activation checklist
 

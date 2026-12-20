@@ -23,6 +23,14 @@ All notable changes to this project are documented here. The format follows
   remaining headroom, reset times and circuit state as one JSON document for
   monitoring. The exit code is unchanged: non-zero when a profile cannot be read.
 
+- Amazon SES adapter (`ses` driver, disabled by default): SES v2 `SendEmail`
+  with raw MIME content, signed with a built-in AWS Signature Version 4
+  implementation tested against the AWS test-suite vectors, with no AWS SDK
+  dependency. SES has no idempotency token, so the profile declares no native
+  idempotency and uncertain outcomes stay ambiguous.
+- `HttpRequest::$body`: an optional exact request body that the Laravel HTTP
+  client sends byte for byte, needed by providers that sign the body.
+
 ## [1.0.0] - 2026-12-14
 
 Initial open-source release under the MIT License.
