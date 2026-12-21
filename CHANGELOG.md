@@ -8,6 +8,9 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- A `coverage` CI job (PHP 8.4, PCOV) that runs the suite with code coverage,
+  prints the per-file table in the job log and copies it to the job summary.
+  Locally: `composer coverage` (needs PCOV or Xdebug).
 - Weekly Dependabot updates for Composer dependencies and GitHub Actions,
   with development tools and actions grouped into one pull request each.
 - PHP 8.5 in the CI matrix and in the documented requirements.

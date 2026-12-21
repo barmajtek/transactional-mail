@@ -88,3 +88,54 @@ jobs:
 
       - name: Pest
         run: composer test
+
+  coverage:
+    name: Coverage (PHP 8.4 / Laravel 13)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    services:
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+
+    env:
+      TRANSACTIONAL_MAIL_TEST_REDIS_PORT: 6379
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v5
+
+      - name: Set up PHP with PCOV
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: json, redis, pcntl
+          coverage: pcov
+          tools: composer:v2
+
+      - name: Install dependencies
+        run: >-
+          composer update --no-interaction --no-progress --prefer-dist --with-all-dependencies
+          --with "illuminate/support:^13.0"
+          --with "orchestra/testbench:^11.0"
+
+      - name: Pest with coverage
+        run: composer coverage | tee coverage.txt
+
+      - name: Coverage summary
+        if: always()
+        run: |
+          {
+            echo '### Code coverage'
+            echo
+            echo '```'
+            sed -e 's/\x1b\[[0-9;]*m//g' coverage.txt | tail -n 60
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -24,6 +24,7 @@ composer check
 | `composer lint` | Pint in test mode (`composer format` fixes style) |
 | `composer analyse` | Larastan, level 8, over `src` and `tests` |
 | `composer test` | Pest |
+| `composer coverage` | Pest with code coverage (needs PCOV or Xdebug; not part of `check`, CI runs it in its own job) |
 
 To include the multi-process Redis reservation test, start a disposable Redis
 and point the suite at it:
