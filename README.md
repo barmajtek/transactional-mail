@@ -244,7 +244,9 @@ TRANSACTIONAL_MAIL_TEST_REDIS_PORT=6379 composer test
 
 ## Contributing and security
 
-Contributions are welcome; read [CONTRIBUTING.md](CONTRIBUTING.md) first.
+Contributions are welcome; read [CONTRIBUTING.md](CONTRIBUTING.md) first and
+follow the [Code of Conduct](CODE_OF_CONDUCT.md). For questions, see
+[SUPPORT.md](SUPPORT.md).
 Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md),
 never in a public issue.
 

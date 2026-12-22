@@ -8,6 +8,8 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1) and `SUPPORT.md` pointing to
+  Discussions, linked from the README and CONTRIBUTING.md.
 - A `coverage` CI job (PHP 8.4, PCOV) that runs the suite with code coverage,
   prints the per-file table in the job log and copies it to the job summary.
   Locally: `composer coverage` (needs PCOV or Xdebug).
