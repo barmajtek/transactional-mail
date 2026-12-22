@@ -73,6 +73,11 @@ composer update -W --with "illuminate/support:^12.52" --with "orchestra/testbenc
 6. Add tests with `Testing\FakeHttpClient` covering accepted, rejected,
    throttled, quota and ambiguous responses.
 
+## Conduct and support
+
+Participation is governed by the [Code of Conduct](CODE_OF_CONDUCT.md). Usage
+questions go to Discussions, see [SUPPORT.md](SUPPORT.md).
+
 ## Security
 
 Do not report vulnerabilities in public issues. See [SECURITY.md](SECURITY.md).
